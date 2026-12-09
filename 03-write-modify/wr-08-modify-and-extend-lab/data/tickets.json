@@ -1,0 +1,24 @@
+{
+  "tickets": [
+    {
+      "id": 201,
+      "title": "Cannot access payroll portal",
+      "description": "The user sees an access denied message.",
+      "priority": "high",
+      "category": "Access",
+      "status": "New",
+      "assigned_to": "Unassigned",
+      "labels": []
+    },
+    {
+      "id": 202,
+      "title": "VPN disconnects during calls",
+      "description": "The VPN drops during online meetings.",
+      "priority": "high",
+      "category": "Network",
+      "status": "Triaged",
+      "assigned_to": "Asha Patel",
+      "labels": ["network"]
+    }
+  ]
+}

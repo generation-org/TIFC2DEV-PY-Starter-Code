@@ -1,0 +1,21 @@
+PRE-SESSION CHECKLIST
+
+[ ] Git, VS Code and Python 3.12 were installed before the session
+[ ] On macOS, the VS Code 'code' command was installed in PATH
+[ ] Appropriate automated setup script completed
+[ ] verify-setup.py reports READY FOR THE PROGRAMME
+[ ] Node.js is 20.19.0 or later
+[ ] Streamlit is 1.39.0
+[ ] sqlite3 CLI and sqlite3 Python module both pass
+[ ] Git user.name and user.email are configured
+[ ] GitHub sign-in and 2FA work
+[ ] Canvas and Cisco access work
+[ ] Postman extension opens in VS Code
+[ ] Render account is connected to GitHub
+[ ] Lab repository was created from the template
+[ ] Starter content is on main
+[ ] Collaborators accepted invitations
+[ ] main is protected from direct pushes
+[ ] Test branch was pushed and a draft pull request was opened
+[ ] Lab-specific CI is left for the relevant unit/session
+[ ] Render details were recorded

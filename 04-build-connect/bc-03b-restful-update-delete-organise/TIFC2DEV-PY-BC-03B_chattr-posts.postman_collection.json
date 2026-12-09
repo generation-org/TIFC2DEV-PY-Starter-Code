@@ -1,0 +1,132 @@
+{
+  "info": {
+    "name": "Chattr: Posts CRUD",
+    "_postman_id": "bc03b-chattr-posts",
+    "description": "Four ready-made requests for testing the full CRUD set.\n\nImport this file into Postman: File > Import > select this file.\nAll requests target http://127.0.0.1:5000: change the port to 5001 if your server started on 5001 (Mac AirPlay conflict).\n\nCheckpoint order:\n  1. GET /posts         : confirm your starting data\n  2. POST /posts        : create a new post\n  3. PUT /posts/1       : partial update (content only, username must survive)\n  4. DELETE /posts/2    : remove a post, then GET /posts to confirm it is gone",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET /posts",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:5000/posts",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "5000",
+          "path": [
+            "posts"
+          ]
+        },
+        "description": "Read all posts. Expected: 200 + JSON array."
+      },
+      "response": []
+    },
+    {
+      "name": "POST /posts",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"content\": \"Just joined Chattr!\",\n  \"username\": \"jordan\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:5000/posts",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "5000",
+          "path": [
+            "posts"
+          ]
+        },
+        "description": "Create a new post. Expected: 201 + the new post object in the body."
+      },
+      "response": []
+    },
+    {
+      "name": "PUT /posts/1",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"content\": \"Still learning Flask, and loving it\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:5000/posts/1",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "5000",
+          "path": [
+            "posts",
+            "1"
+          ]
+        },
+        "description": "Partial update: content only, username deliberately omitted.\nExpected: 200 + updated post where username is still 'priya' (not null).\nIf username is null, the data.get() default is missing from your PUT handler."
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE /posts/2",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:5000/posts/2",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "5000",
+          "path": [
+            "posts",
+            "2"
+          ]
+        },
+        "description": "Delete post with id 2. Expected: 200 + confirmation message.\nFollow up with GET /posts to confirm post 2 is no longer in the list.\nThen try DELETE /posts/99: expected 404."
+      },
+      "response": []
+    }
+  ]
+}

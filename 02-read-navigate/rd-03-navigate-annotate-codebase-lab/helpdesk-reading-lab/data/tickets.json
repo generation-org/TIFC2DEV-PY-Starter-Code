@@ -1,0 +1,73 @@
+{
+  "tickets": [
+    {
+      "id": 101,
+      "title": "Cannot access payroll portal",
+      "description": "Employee cannot open the payroll portal after a password reset.",
+      "priority": "high",
+      "category": "Access",
+      "status": "New",
+      "assigned_to": "Asha Patel",
+      "labels": ["access", "payroll"]
+    },
+    {
+      "id": 102,
+      "title": "Email account locked",
+      "description": "Account is locked after multiple sign-in attempts.",
+      "priority": "high",
+      "category": "Access",
+      "status": "Triaged",
+      "assigned_to": "Nikhil Rao",
+      "labels": ["access", "urgent"]
+    },
+    {
+      "id": 103,
+      "title": "Install design software",
+      "description": "User needs approved design software for a new project.",
+      "priority": "medium",
+      "category": "Software",
+      "status": "In Progress",
+      "assigned_to": "Asha Patel",
+      "labels": ["software"]
+    },
+    {
+      "id": 104,
+      "title": "VPN disconnects during calls",
+      "description": "VPN connection drops during client video calls.",
+      "priority": "high",
+      "category": "Network",
+      "status": "Waiting on User",
+      "labels": ["network", "blocked"]
+    },
+    {
+      "id": 105,
+      "title": "Laptop camera not working",
+      "description": "Camera is not detected after a driver update.",
+      "priority": "medium",
+      "category": "Hardware",
+      "status": "In Progress",
+      "assigned_to": "Nikhil Rao",
+      "labels": ["hardware"]
+    },
+    {
+      "id": 106,
+      "title": "Old access request",
+      "description": "A completed access request retained for reporting.",
+      "priority": "high",
+      "category": "Access",
+      "status": "Closed",
+      "assigned_to": "Asha Patel",
+      "labels": ["access", "closed"]
+    },
+    {
+      "id": 107,
+      "title": "Printer queue stuck",
+      "description": "Shared printer is not processing queued jobs.",
+      "priority": "low",
+      "category": "Hardware",
+      "status": "Resolved",
+      "assigned_to": "Asha Patel",
+      "labels": []
+    }
+  ]
+}

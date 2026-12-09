@@ -1,0 +1,98 @@
+social_media.py — Function Specifications
+PY-EQ-01  |  Read this file before opening social_media.py
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+format_username(username)
+
+  Purpose
+    Format a username by removing surrounding whitespace and converting
+    every character to lowercase.
+
+  Parameters
+    username  str  The raw username string entered by a user.
+
+  Returns
+    str  The stripped, lowercased username.
+
+  Raises
+    ValueError  if username is an empty string or contains only
+                whitespace (e.g. "   ").
+
+  Examples
+    format_username("  Priya_K ")  →  "priya_k"
+    format_username("DIEGO")       →  "diego"
+    format_username("sara")        →  "sara"
+    format_username("")            →  ValueError
+    format_username("   ")         →  ValueError
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+count_likes(posts, username)
+
+  Purpose
+    Return the total number of likes across every post authored
+    by the given username.
+
+  Parameters
+    posts     list  A list of post dicts. Each dict contains:
+                      "author"  str  The post author's username.
+                      "likes"   int  The number of likes on that post.
+    username  str   The author whose likes to count.
+
+  Returns
+    int  Total likes for that author. Returns 0 if the author
+         has no posts in the list, or if the list is empty.
+
+  Raises
+    TypeError   if posts is not a list.
+    ValueError  if username is an empty string.
+
+  Examples  (using POSTS from sample_posts.py)
+    count_likes(POSTS, "diego")        →  20   (posts 1 and 3 combined)
+    count_likes(POSTS, "sara")         →   3   (post 4 only)
+    count_likes(POSTS, "unknown")      →   0   (no posts found)
+    count_likes([], "diego")           →   0   (empty list)
+    count_likes(POSTS, "")             →  ValueError
+    count_likes("not a list", "diego") →  TypeError
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+filter_posts(posts, keyword)
+
+  Purpose
+    Return all posts whose body contains the keyword.
+    Matching is case-insensitive: "flask" must match "Flask",
+    "FLASK", and "flask" equally.
+
+  Parameters
+    posts    list  A list of post dicts. Each dict contains:
+                     "body"    str  The text content of the post.
+                     "author"  str  The post author's username.
+    keyword  str   The search term to look for in post bodies.
+
+  Returns
+    list  A (possibly empty) list of matching post dicts, in
+          the same order they appear in posts.
+
+  Raises
+    ValueError  if keyword is an empty string.
+    TypeError   if keyword is not a string.
+
+  Examples  (using POSTS from sample_posts.py)
+    filter_posts(POSTS, "flask")   →  3 posts  (posts 1, 3, and 5 —
+    filter_posts(POSTS, "Flask")      case-insensitive: "Learning Flask",
+    filter_posts(POSTS, "FLASK")      "flask makes routing", "Flask API")
+
+    filter_posts(POSTS, "react")   →  1 post   (post 2 — "React project",
+                                       case-insensitive match)
+
+    filter_posts(POSTS, "python")  →  1 post   (post 4 — "Python list
+                                       comprehensions", case-insensitive)
+
+    filter_posts(POSTS, "xyz")     →  []
+
+    filter_posts(POSTS, "")        →  ValueError
+    filter_posts(POSTS, 123)       →  TypeError
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

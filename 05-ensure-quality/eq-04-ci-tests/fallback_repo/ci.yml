@@ -1,0 +1,24 @@
+# ci.yml
+# Replace each numbered question with a few words on what the line below it does.
+# Do not change the indentation of any line.
+
+name: CI
+
+# 1. What does this line do?
+on: push
+
+jobs:
+  test:
+    # 2. What does this line do?
+    runs-on: ubuntu-latest
+    steps:
+      # 3. What does this line do?
+      - uses: actions/checkout@v4
+      # 4. What does this line do?
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      # 5. What does this line do?
+      - run: pip install -r requirements.txt
+      # 6. What does this line do?
+      - run: pytest
